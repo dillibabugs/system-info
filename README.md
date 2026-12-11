@@ -75,6 +75,9 @@ system-info/
 Under **Build Triggers**, enable:
 - **GitHub hook trigger for GITScm polling**
 
+<img width="942" height="301" alt="image" src="https://github.com/user-attachments/assets/5a3c5dc7-4e9b-42f1-98c7-023c3f6cb052" />
+
+
 ### 4. Configure Build Steps
 Under **Build Steps**, select **Execute Shell** and add the following script:
 
@@ -128,6 +131,13 @@ GitHub Webhooks let Jenkins trigger a build automatically whenever new commits a
 1. Go to **GitHub Repository** > **Settings** > **Webhooks** > **Recent Deliveries**.
 2. Open the latest push event.
 3. Check the HTTP response status to confirm Jenkins received the event.
+
+
+<img width="1605" height="455" alt="image" src="https://github.com/user-attachments/assets/397e346e-5d04-4c4d-a17c-4b9fea54eee1" />
+
+
+<img width="1007" height="858" alt="image" src="https://github.com/user-attachments/assets/b7bf6c51-ab56-47bb-b338-410643a3246e" />
+
 
 ## Build Execution Flow
 
