@@ -1,23 +1,25 @@
 Jenkins Linux Server System Information
-Project Overview
+1. Project Overview
 
 This is my first Jenkins Freestyle Project.
 
 The purpose of this project is to collect and display Linux system information using a simple Bash script.
 
-Jenkins fetches the source code from GitHub and executes the script automatically using Poll SCM and GitHub Webhook integration.
+Jenkins fetches the source code from GitHub and executes the script automatically whenever a new change is pushed to the repository using GitHub Webhook integration.
 
-Project Structure
+The project also displays Jenkins build details such as build number, Git branch, job name, build start time, and completion time.
+
+2. Project Structure
 text
 system-info/
-|
-|-- system_info.sh
-|-- README.md
-|-- .gitignore
+│
+├── system_info.sh
+├── README.md
+└── .gitignore
 
-Information Collected
+3. Information Collected
 
-The script displays the following information:
+The system_info.sh script displays the following information:
 
 System Information
 Current date and time
@@ -47,26 +49,38 @@ Additional Information
 System uptime
 Top 10 CPU-consuming processes
 Network IP address
-Job start time
-Job completion time
-Technologies Used
+Jenkins Build Information
+Build start time
+Git branch
+Build number
+Jenkins job name
+Build completion time
+4. Technologies Used
 Linux
 Bash Shell Scripting
 Git
 GitHub
 Jenkins
 GitHub Webhooks
-Jenkins Configuration
-Create a Freestyle Project.
-Configure Git under Source Code Management.
-Add the GitHub repository URL.
-Select the main branch.
-Enable Poll SCM or configure GitHub Webhook integration.
-Configure the polling schedule if using Poll SCM.
-Add Execute Shell under Build Steps.
-Jenkins Build Script
+5. Jenkins Configuration
+Open the Jenkins Dashboard.
+Click on New Item.
+Enter a project name.
+Select Freestyle Project.
+Click OK.
+Navigate to Source Code Management.
+Select Git.
+Enter your GitHub repository URL.
+Select the required branch (main).
+Navigate to Build Triggers.
+Enable GitHub hook trigger for GITScm polling.
+Navigate to Build Steps.
+Select Execute Shell.
+Add the build script provided below.
+Click Save.
+6. Jenkins Execute Shell Script
 
-The following Bash commands are configured under the Jenkins Execute Shell build step.
+Add the following commands under the Jenkins Execute Shell build step.
 
 bash
 echo "================================"
@@ -87,40 +101,135 @@ echo ""
 echo "Build Completed At: $(date)"
 echo "================================"
 
-Build Script Explanation
-Build Started At: Displays the build start date and time.
-Git Branch: Displays the branch used for the build.
-Build Number: Displays the current Jenkins build number.
-Job Name: Displays the Jenkins job name.
-system_info.sh: Executes the Linux system information script.
-Build Completed At: Displays the build completion date and time.
-Poll SCM Schedule
+Script Explanation
+Command	Description
+date	Displays build date and time
+$GIT_BRANCH	Displays the Git branch
+$BUILD_NUMBER	Displays the Jenkins build number
+$JOB_NAME	Displays the Jenkins job name
+bash system_info.sh	Executes the Linux system information script
+7. GitHub Webhook Integration
+
+GitHub Webhooks allow Jenkins to automatically trigger a build whenever changes are pushed to the GitHub repository.
+
+Step 1: Configure Jenkins
+Open Jenkins Dashboard.
+Select your Freestyle Project.
+Click Configure.
+Navigate to the Build Triggers section.
+Enable:
+
+GitHub hook trigger for GITScm polling
+
+Click Save.
+Step 2: Configure GitHub Webhook
+Open your GitHub repository.
+Navigate to Settings.
+Click Webhooks.
+Click Add webhook.
+Enter the following webhook URL:
 text
-* * * * *
+http://YOUR_JENKINS_PUBLIC_IP:8080/github-webhook/
 
 
-This checks the Git repository every minute for new changes.
+Replace YOUR_JENKINS_PUBLIC_IP with your Jenkins server's publicly reachable IP address or domain.
 
-GitHub Webhook Integration
+Select the content type:
 
-GitHub Webhooks can be configured to notify Jenkins whenever new changes are pushed to the GitHub repository.
+application/json
 
-Whenever a push event occurs:
+Under Which events would you like to trigger this webhook?, select:
+
+Just the push event
+
+Make sure Active is enabled.
+Click Add webhook.
+
+Note: Jenkins must be accessible from GitHub over the network. Use a secure HTTPS endpoint where possible. Do not expose Jenkins directly to the public internet without appropriate security controls.
+
+Step 3: Test GitHub Webhook
+Make a change to any file in your GitHub repository.
+Commit the changes.
+Push the changes to GitHub.
+GitHub sends a webhook notification to Jenkins.
+Jenkins receives the notification.
+Jenkins automatically triggers a new build.
+Open Jenkins and check the build history.
+Open Console Output to verify the execution.
+Step 4: Verify Webhook Delivery
+Open your GitHub repository.
+Navigate to Settings → Webhooks.
+Select your configured webhook.
+Open Recent Deliveries.
+Select the latest push event.
+Verify that Jenkins returned a successful HTTP response.
+8. Jenkins Build Execution Flow
+text
+Developer Pushes Code
+        |
+        v
+GitHub Repository
+        |
+        v
+GitHub Webhook
+        |
+        v
+Jenkins Server
+        |
+        v
+Freestyle Project Triggered
+        |
+        v
+Execute Shell Script
+        |
+        v
+system_info.sh
+        |
+        v
+Linux System Information
+        |
+        v
+Jenkins Console Output
+        |
+        v
+Build Completed
+
+9. Expected Result
+
+Whenever a new change is pushed to GitHub:
 
 GitHub sends a webhook notification to Jenkins.
 Jenkins receives the notification.
 Jenkins triggers a new build.
-Jenkins executes the configured shell script.
-Linux system information is displayed in the Jenkins Console Output.
-Expected Result
-
-Whenever changes are pushed to GitHub, Jenkins detects the changes through Poll SCM or GitHub Webhook integration and triggers a new build.
+The Execute Shell script runs automatically.
+Linux system information is collected and displayed.
+Jenkins build details are displayed in the Console Output.
+Build completion time is displayed.
+10. Jenkins Console Output
 
 The Jenkins Console Output displays:
 
-Jenkins job name
-Git branch
-Build number
-Build start time
-Linux system information
-Build completion time
+text
+================================
+JENKINS GITHUB WEBHOOK TEST
+================================
+
+Build Started At: [Build Date and Time]
+Git Branch: [Git Branch]
+Build Number: [Build Number]
+Job Name: [Jenkins Job Name]
+
+Running Linux System Information
+
+[Linux System Information Output]
+
+Build Completed At: [Build Date and Time]
+================================
+
+11. Author
+
+My First Jenkins Automation Practice Project.
+
+Project: Linux Server System Information Using Bash and Jenkins
+
+Automation: GitHub Webhook Integration
